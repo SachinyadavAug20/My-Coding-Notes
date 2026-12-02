@@ -16,8 +16,8 @@ class Solution {
 public:
     int numberOfSubarrays(vector<int>& nums, int k) {
         int n = nums.size();
-        vector<int> freq(n + 1, 0);
-        freq[0] = 1;
+        vector<int> freq(n + 1, 0); // number of times prefix sum x has appeared
+        freq[0] = 1; // appeared onece for empty set {}
         int oddCount = 0;
         int ans = 0;
         for (int x : nums) {
