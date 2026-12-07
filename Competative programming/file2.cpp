@@ -1521,7 +1521,7 @@ public:
   }
 }; // now subsequence instead of sub-string
 
-class Solution {
+class Solution277272727 {
 public:
   bool repeatedStringMatch(string a, string b, int x, int y) {
     if (1LL * b.size() * y > 1LL * a.size() * x) {
@@ -1540,3 +1540,53 @@ public:
     return full_a.find(full_b) != string::npos;
   }
 };
+
+
+
+
+
+
+
+
+
+class Solution8719792 {
+public:
+    int candyDistribution(int numAdults, int numChildren) {
+        int adults = numAdults;
+        int children = numChildren + 1; // includes Bob
+        int minutes = 0;
+        while (children > 0) {
+            int adultCandy = min(4, adults);
+            int childCandy = min(8, children);
+            int extraForChildren = 4 - adultCandy;
+            int extraForAdults = 8 - childCandy;
+            childCandy += min(extraForChildren, children - childCandy);
+            adultCandy += min(extraForAdults, adults - adultCandy);
+            adults -= adultCandy;
+            children -= childCandy;
+            if (children == 0) return minutes;
+            minutes += 5;
+        }
+        return minutes;
+    }
+};
+
+class Solution {
+public:
+    string decryptMessage(string s) {
+        stringstream input(s);
+        string token, result;
+        while (input >> token) {
+            size_t hash = token.find('#');
+            string word = token.substr(0, hash);
+            int shift = stoi(token.substr(hash + 1)) % 26;
+            for (char& ch : word) {
+                ch = 'a' + (ch - 'a' - shift + 26) % 26;
+            }
+            if (!result.empty()) result += ' ';
+            result += word;
+        }
+        return result;
+    }
+};
+
