@@ -1571,7 +1571,7 @@ public:
     }
 };
 
-class Solution {
+class Solutio9n {
 public:
     string decryptMessage(string s) {
         stringstream input(s);
@@ -1590,3 +1590,66 @@ public:
     }
 };
 
+
+
+
+
+class Solution17917717171 {
+public:
+    double extremumRatioSum(vector<int>& nums) {
+        int n = nums.size();
+        double ans = 0.0;
+        for (int i = 0; i < n; i++) {
+            int mx = nums[i], mn = nums[i];
+            for (int j = i; j < n; j++) {
+                mx = max(mx, nums[j]);
+                mn = min(mn, nums[j]);
+                ans += static_cast<double>(mx) / mn;
+            }
+        }
+        return ans;
+    }
+};
+
+class Solution2727209090 {
+public:
+    int countSubarrays(vector<int>& nums) {
+        unordered_set<int> seen;
+        int ans = 0;
+        for (int x : nums) {
+            if (seen.count(x)) {// twice means valid
+                ans++;
+            } else {
+                seen.insert(x);
+            }
+        }
+        return ans;
+    }
+};
+
+class Solution {
+public:
+    long long maxScore(vector<vector<int>>& events, vector<vector<int>>& cost, vector<int>& decay) {
+        int n = events.size();
+        const long long INF = -4e18;
+        vector<vector<long long>> dp(3, vector<long long>(n + 1, INF));
+        for (int s = 0; s < 3; s++)
+            dp[s][1] = events[0][s];
+        for (int i = 1; i < n; i++) {
+            long long best[3] = {INF, INF, INF};
+            for (int s = 0; s < 3; s++) for (int k = 1; k <= i; k++) best[s] = max(best[s], dp[s][k]);
+            for (int s = 0; s < 3; s++) for (int k = i; k >= 1; k--) dp[s][k + 1] = dp[s][k] + events[i][s] - 1LL * decay[s] * k;
+            for (int cur = 0; cur < 3; cur++) {
+                dp[cur][1] = INF;
+                for (int prev = 0; prev < 3; prev++)
+                    if (prev != cur)
+                        dp[cur][1] = max(dp[cur][1], best[prev] + events[i][cur] - cost[prev][cur]);
+            }
+        }
+        long long ans = INF;
+        for (int s = 0; s < 3; s++)
+            for (int k = 1; k <= n; k++)
+                ans = max(ans, dp[s][k]);
+        return ans;
+    }
+};

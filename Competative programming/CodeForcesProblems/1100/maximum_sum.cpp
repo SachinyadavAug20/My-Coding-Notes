@@ -40,6 +40,9 @@ void solveWRONG(){
     cout<<ans<<endl;
 }
 
+// obs
+// take all possiblet of remove 2*x element from start => do all possible x from 0,k
+
 void solve() {
     int n, k;
     cin >> n >> k;
