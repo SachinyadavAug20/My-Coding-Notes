@@ -25,7 +25,7 @@ using namespace std;
 //          11010
 //  area is 2 
 //  for 01110 <- max area rectange is 4
-//  maximum area = max(consquentive 1's) - 1(because of shift)
+//  maximum area = (max(consquentive 1's)+1)/2 + (max(consquentive 1's)+2)/2
 
 void solve() {
     string s;
